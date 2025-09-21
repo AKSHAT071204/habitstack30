@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HabitStack 30 - Quick Deploy</title>
+    <style>
+        body { 
+            font-family: 'Inter', Arial, sans-serif; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .step {
+            background: #f8fafc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4f46e5;
+        }
+        .step h3 {
+            color: #4f46e5;
+            margin-top: 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .success { background: #d1fae5; color: #065f46; }
+        .info { background: #dbeafe; color: #1e40af; }
+        .warning { background: #fef3c7; color: #92400e; }
+        .code {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .icon-preview canvas {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 HabitStack 30 - Mobile Deployment</h1>
+        <p>Deploy your habit tracker as a mobile app in just a few steps!</p>
+
+        <div class="step">
+            <h3>Step 1: Create App Icons</h3>
+            <p>Download the required app icons:</p>
+            <div class="icon-preview">
+                <canvas id="icon192" width="96" height="96"></canvas>
+                <br>
+                <button class="btn" onclick="downloadIcon('icon192', 'icon-192.png')">Download 192x192</button>
+            </div>
+            <div class="icon-preview">
+                <canvas id="icon512" width="96" height="96"></canvas>
+                <br>
+                <button class="btn" onclick="downloadIcon('icon512', 'icon-512.png')">Download 512x512</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Test Your App Locally</h3>
+            <p>Your app is running on a local server. Test it now:</p>
+            <button class="btn" onclick="window.open('http://localhost:8000', '_blank')">Open App in Browser</button>
+            <div class="status info">
+                <strong>Local URL:</strong> http://localhost:8000
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Deploy to Web (Choose One)</h3>
+            
+            <h4>Option A: GitHub Pages (Recommended)</h4>
+            <div class="code">
+1. Create a GitHub account
+2. Create a new repository called "habitstack30"
+3. Upload all your files to the repository
+4. Go to Settings > Pages
+5. Select "Deploy from a branch" and choose "main"
+6. Your app will be at: https://yourusername.github.io/habitstack30
+            </div>
+            <button class="btn" onclick="window.open('https://github.com/new', '_blank')">Create GitHub Repository</button>
+
+            <h4>Option B: Netlify (Easiest)</h4>
+            <div class="code">
+1. Go to netlify.com
+2. Drag and drop your project folder
+3. Get instant hosting with HTTPS
+            </div>
+            <button class="btn" onclick="window.open('https://netlify.com', '_blank')">Deploy to Netlify</button>
+
+            <h4>Option C: Vercel</h4>
+            <div class="code">
+1. Go to vercel.com
+2. Import your project from GitHub
+3. Deploy automatically
+            </div>
+            <button class="btn" onclick="window.open('https://vercel.com', '_blank')">Deploy to Vercel</button>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Install on Mobile</h3>
+            <p>Once deployed, install your app on your phone:</p>
+            <div class="status success">
+                <strong>Android:</strong> Open in Chrome → Menu → "Add to Home screen"
+            </div>
+            <div class="status success">
+                <strong>iOS:</strong> Open in Safari → Share → "Add to Home Screen"
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🎉 You're Done!</h3>
+            <p>Your HabitStack 30 app will now:</p>
+            <ul>
+                <li>✅ Work offline</li>
+                <li>✅ Look like a native app</li>
+                <li>✅ Have its own icon on your home screen</li>
+                <li>✅ Work on both Android and iOS</li>
+                <li>✅ Sync your progress across devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4f46e5');
+            gradient.addColorStop(1, '#7c3aed');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add rounded corners
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.2);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Draw seedling icon
+            ctx.fillStyle = '#10b981';
+            ctx.font = `bold ${size * 0.5}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🌱', size/2, size/2 - size * 0.05);
+            
+            // Add "30" text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.12}px Arial`;
+            ctx.fillText('30', size/2, size * 0.75);
+        }
+        
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Create preview icons when page loads
+        window.addEventListener('load', () => {
+            createIcon('icon192', 96);
+            createIcon('icon512', 96);
+        });
+    </script>
+</body>
+</html>

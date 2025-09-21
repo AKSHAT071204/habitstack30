@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitStack 30 - 30-Day Habit Formation Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HabitStack 30">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-seedling"></i>
+                    HabitStack 30
+                </h1>
+                <div class="progress-summary">
+                    <div class="current-day">
+                        Day <span id="currentDay">1</span> of 30
+                    </div>
+                    <div class="overall-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgress"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="today">
+                <i class="fas fa-calendar-day"></i>
+                Today
+            </button>
+            <button class="nav-tab" data-tab="progress">
+                <i class="fas fa-chart-line"></i>
+                Progress
+            </button>
+            <button class="nav-tab" data-tab="calendar">
+                <i class="fas fa-calendar-alt"></i>
+                Calendar
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Today Tab -->
+            <div class="tab-content active" id="today-tab">
+                <div class="day-header">
+                    <h2 id="dayTitle">Stabilize Routine - Day 1</h2>
+                    <div class="day-navigation">
+                        <button id="prevDay" class="nav-btn" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="day-indicator">Day <span id="dayNumber">1</span></span>
+                        <button id="nextDay" class="nav-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="habits-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-star"></i>
+                        Core Habits
+                    </h3>
+                    <div class="habits-list" id="coreHabits">
+                        <!-- Core habits will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="upgrade-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-arrow-up"></i>
+                        Upgrade Habit
+                    </h3>
+                    <div class="upgrade-habit" id="upgradeHabit">
+                        <!-- Upgrade habit will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="ads-section" id="adsSection" style="display: none;">
+                    <h3 class="section-title">
+                        <i class="fas fa-bullhorn"></i>
+                        Additional Requirements
+                    </h3>
+                    <div class="ads-info">
+                        <span id="adsCount">0</span> additional requirement(s) today
+                    </div>
+                </div>
+
+                <div class="day-actions">
+                    <button id="completeDay" class="btn btn-primary">
+                        <i class="fas fa-check"></i>
+                        Complete Day
+                    </button>
+                    <button id="resetDay" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        Reset Day
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Tab -->
+            <div class="tab-content" id="progress-tab">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="streakCount">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="completedHabits">0</div>
+                            <div class="stat-label">Habits Completed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="completionRate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="daysCompleted">0</div>
+                            <div class="stat-label">Days Completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-chart">
+                    <h3>Weekly Progress</h3>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Tab -->
+            <div class="tab-content" id="calendar-tab">
+                <div class="calendar-header">
+                    <h3>30-Day Overview</h3>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color completed"></div>
+                            <span>Completed</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color partial"></div>
+                            <span>Partial</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color not-started"></div>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h3>Complete Day?</h3>
+            <p>Are you sure you want to mark this day as complete? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="confirmComplete" class="btn btn-primary">Yes, Complete</button>
+                <button id="cancelComplete" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
